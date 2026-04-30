@@ -1,0 +1,3 @@
+#include <arpa/inet.h>
+#include <unistd.h>
+int main(){int s=socket(AF_INET,SOCK_DGRAM,0);struct sockaddr_in addr,c1,c2;socklen_t l1=sizeof(c1),l2=sizeof(c2);addr.sin_family=AF_INET;addr.sin_port=htons(8082);addr.sin_addr.s_addr=INADDR_ANY;bind(s,(struct sockaddr*)&addr,sizeof(addr));char t;recvfrom(s,&t,1,0,(struct sockaddr*)&c2,&l2);char ch;recvfrom(s,&ch,1,0,(struct sockaddr*)&c1,&l1);ch--;sendto(s,&ch,1,0,(struct sockaddr*)&c2,l2);close(s);}

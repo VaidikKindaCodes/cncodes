@@ -1,0 +1,4 @@
+#include <arpa/inet.h>
+#include <unistd.h>
+#include <stdio.h>
+int main(){int s=socket(AF_INET,SOCK_STREAM,0);struct sockaddr_in addr;addr.sin_family=AF_INET;addr.sin_port=htons(8084);addr.sin_addr.s_addr=INADDR_ANY;bind(s,(struct sockaddr*)&addr,sizeof(addr));listen(s,1);int c=accept(s,NULL,NULL);int a,b;char op;read(c,&a,sizeof(a));read(c,&b,sizeof(b));read(c,&op,1);int res;char msg[50];if(op=='+')res=a+b;else if(op=='-')res=a-b;else if(op=='*')res=a*b;else if(op=='/'&&b!=0)res=a/b;else{write(c,"Error",6);close(c);close(s);return 0;}sprintf(msg,"%d",res);write(c,msg,sizeof(msg));close(c);close(s);}
